@@ -10,11 +10,11 @@ Built with HTML, CSS, and a sprinkle of JavaScript!
 
 ### Highlights
 
-- ♡ Responsive design for desktop and mobile
-- ✧ Minimalist black-and-white aesthetic
-- ୨୧ Custom pixel-style cursors and animations
-- ꨄ Personal introduction and project showcase
-- ✦ Background, interests, and contact information
+- Responsive design for desktop and mobile
+- Minimalist black-and-white aesthetic
+- Custom pixel-style cursors and animations
+- Personal introduction and project showcase
+- Background, interests, and contact information
 
 ---
 
