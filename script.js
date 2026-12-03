@@ -1,9 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const root = document.documentElement;
-
-    // Update the footer copyright year automatically.
     const yearElement = document.getElementById("current-year");
 
+    // Update the footer copyright year automatically.
     if (yearElement) {
         yearElement.textContent = new Date().getFullYear();
     }
@@ -11,14 +9,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // Respect the user's reduced-motion accessibility preference.
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    // Enable JavaScript-dependent animations.
-    root.classList.add("js-motion");
-
     // Reveal elements as they enter the viewport.
     const revealElements = document.querySelectorAll(".reveal");
 
     if (reduceMotion.matches || !("IntersectionObserver" in window)) {
-        // Show everything immediately if animations are disabled or unsupported.
         revealElements.forEach((element) => {
             element.classList.add("is-visible");
         });
@@ -46,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let activeScrollFrame = null;
     let scrollCancelledByUser = false;
 
-    // Stop the current animation frame when scrolling is interrupted.
+    // Cancel the current smooth scroll animation.
     function cancelCurrentScroll() {
         if (activeScrollFrame !== null) {
             cancelAnimationFrame(activeScrollFrame);
@@ -54,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Let the user take control when they scroll or touch the screen.
+    // Allow users to interrupt automatic scrolling.
     window.addEventListener("wheel", () => {
         scrollCancelledByUser = true;
         cancelCurrentScroll();
@@ -90,12 +84,20 @@ document.addEventListener("DOMContentLoaded", () => {
         scrollCancelledByUser = false;
 
         const header = document.querySelector(".site-header");
-        const headerHeight = header ? header.getBoundingClientRect().height : 0;
-        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight - 24;
+        const headerHeight = header
+            ? header.getBoundingClientRect().height
+            : 0;
+
+        const targetTop =
+            target.getBoundingClientRect().top +
+            window.scrollY -
+            headerHeight -
+            24;
+
         const startTop = window.scrollY;
         const distance = targetTop - startTop;
 
-        // Use instant scrolling when reduced motion is preferred or the distance is tiny.
+        // Use instant scrolling when reduced motion is preferred or movement is minimal.
         if (reduceMotion.matches || Math.abs(distance) < 2) {
             window.scrollTo(0, targetTop);
             return;
@@ -134,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
         activeScrollFrame = requestAnimationFrame(step);
     }
 
-    // Handle internal navigation links, such as Explore My Work and Back to Top.
+    // Handle internal navigation links.
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener("click", (event) => {
             const href = link.getAttribute("href");
@@ -159,14 +161,17 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Handle missing images gracefully without interrupting the page.
+    // Handle missing images gracefully.
     document.querySelectorAll("img").forEach((img) => {
         img.addEventListener("error", () => {
             if (img.dataset.fallbackHandled) return;
 
             img.dataset.fallbackHandled = "true";
 
-            console.warn("Portfolio image could not be loaded:", img.getAttribute("src"));
+            console.warn(
+                "Portfolio image could not be loaded:",
+                img.getAttribute("src")
+            );
 
             img.classList.add("image-unavailable");
             img.setAttribute("alt", "Image currently unavailable");
