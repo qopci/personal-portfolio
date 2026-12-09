@@ -459,14 +459,14 @@ section {
 
 .project-tag {
     display: inline-block;
-    padding: 5px 8px;
+    padding: 5px 9px;
     background: #111111;
     border: 1px solid #333333;
     border-radius: 3px;
     color: #c3c3c3;
-    font-size: 0.67rem;
+    font-size: 0.8rem;
     font-weight: 500;
-    letter-spacing: 0.035em;
+    letter-spacing: 0.015em;
     line-height: 1.5;
     text-align: right;
 }
@@ -831,6 +831,8 @@ html.js-motion .project-card.reveal:nth-child(n) {
     [role="button"],
     input[type="submit"],
     input[type="button"],
+    .logo,
+    .logo *,
     .button,
     .project-link,
     .back-to-top,
